@@ -2,13 +2,14 @@
 <h2>Experience</h2>
 <table class="education-table">
 {{ range . }}
+{{ $e := . }}
 <tr>
     <td class="edu-period">{{ .period }}</td>
     <td>
         <strong>{{ .title }}</strong>, {{ .organization }}<br>
-        <span class="exp-detail">{{ .description }}
+        <span class="exp-detail">{{ with .description }}{{ . }}{{ if $e.projects }}<br>{{ end }}{{ end }}
         {{ with .projects }}
-        <br>{{ range first 1 . }}[<a href="{{ .link }}" target="_blank">{{ .name }}</a>]{{ end }}{{ range after 1 . }}, [<a href="{{ .link }}" target="_blank">{{ .name }}</a>]{{ end }}
+        {{ range first 1 . }}[<a href="{{ .link }}" target="_blank">{{ .name }}</a>]{{ end }}{{ range after 1 . }}, [<a href="{{ .link }}" target="_blank">{{ .name }}</a>]{{ end }}
         {{ end }}</span>
     </td>
 </tr>
